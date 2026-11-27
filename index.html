@@ -39,8 +39,6 @@
     .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; font-size: .94rem; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; }
     .button.primary { background: var(--brand); color: white; }
     .button.primary:hover { background: #0e392b; }
-    .button.secondary { border-color: #bacac0; color: var(--brand); }
-    .button.secondary:hover { background: #edf3e9; }
 
     .art {
       position: relative;
@@ -89,8 +87,7 @@
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .guide { padding: 13px clamp(18px, 3vw, 27px) 15px; border-top: 1px solid var(--line); background: #f4f6ee; }
     .guide summary { width: fit-content; cursor: pointer; color: var(--brand); font-size: .92rem; font-weight: 650; }
-    .guide ul { margin: 12px 0 2px; padding-left: 20px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
-    .guide li + li { margin-top: 5px; }
+    .guide p { margin: 12px 0 2px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
     .footer { border-top: 1px solid var(--line); color: var(--muted); }
     .footer .bar { min-height: 62px; font-size: .88rem; }
 
@@ -141,7 +138,7 @@
     <section class="catalog" id="ung-dung" aria-labelledby="tieu-de-danh-sach">
       <h2 id="tieu-de-danh-sach">Tải ứng dụng</h2>
       <div class="app-list">
-        <!-- Thêm app: chép một khối article, cập nhật nội dung và href, rồi đặt tệp vào downloads. Với URL ngoài, có thể bỏ thuộc tính download. -->
+        <!-- Thêm app: chép một khối article rồi cập nhật nội dung và đường dẫn tải. -->
         <article class="app">
           <div class="app-main">
             <div>
@@ -149,16 +146,12 @@
               <p class="meta">Phiên bản 1.5.2 · Windows 10/11 (64-bit)</p>
             </div>
             <div class="actions">
-              <a class="button primary" href="./downloads/Setup.exe" download>Tải bản cài đặt (.exe)</a>
-              <a class="button secondary" href="./downloads/DesktopFolderManager-Portable-win-x64.zip" download>Tải bản Portable (.zip)</a>
+              <a class="button primary" href="https://github.com/khang004/desktop-folder-manager/releases/latest/download/DesktopFolderManager-Portable-win-x64.zip">Tải bản Portable (.zip)</a>
             </div>
           </div>
           <details class="guide">
-            <summary>Cách cài đặt và sử dụng</summary>
-            <ul>
-              <li><strong>Bản cài đặt</strong> — Mở <code>Setup.exe</code>, chọn thư mục rồi bấm <strong>Cài đặt</strong>. Ứng dụng tự mở khi hoàn tất.</li>
-              <li><strong>Bản Portable</strong> — Giải nén toàn bộ tệp ZIP rồi chạy <code>DesktopFolderManager.exe</code> trong thư mục vừa giải nén.</li>
-            </ul>
+            <summary>Cách sử dụng bản Portable</summary>
+            <p>Giải nén toàn bộ tệp ZIP rồi chạy <code>DesktopFolderManager.exe</code> trong thư mục vừa giải nén.</p>
           </details>
         </article>
       </div>
