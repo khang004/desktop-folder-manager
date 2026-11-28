@@ -4,162 +4,210 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tải Desktop Folder Manager cho Windows 10 và 11. Gom shortcut, ứng dụng và thư mục thành nhóm ngay trên màn hình Desktop.">
-  <meta name="theme-color" content="#f8f6f0">
+  <meta name="color-scheme" content="light dark">
   <title>Kho ứng dụng Windows · Desktop Folder Manager</title>
   <style>
     :root {
-      color-scheme: light;
-      --page: #f8f6f0;
-      --ink: #162d26;
-      --muted: #4c625a;
-      --line: #d9ded4;
-      --brand: #164c3a;
-      --lime: #e2f6aa;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      color-scheme: light dark;
+      --bg: #f3f1fb;
+      --ink: #15112b;
+      --muted: #5d5878;
+      --card: #ffffff;
+      --line: #15112b1f;
+      --violet: #5b32f0;
+      --orange: #ff7a2f;
+      --mint: #3fe0b0;
+      --yellow: #ffd23f;
+      --on-color: #ffffff;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
       scroll-behavior: smooth;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #100d22; --ink: #f1eefc; --muted: #a49fc2; --card: #1a1636; --line: #f1eefc26; }
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--page); color: var(--ink); }
+    html, body { margin: 0; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #498757; outline-offset: 4px; }
-    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-    .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 72px; }
-    .header { border-bottom: 1px solid var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; text-decoration: none; }
-    .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--brand); }
-    .mini-folder { position: relative; display: block; width: 16px; height: 11px; border-radius: 2px; background: var(--lime); }
-    .mini-folder::before { content: ""; position: absolute; top: -3px; left: 0; width: 7px; height: 4px; border-radius: 2px 2px 0 0; background: inherit; }
-    .nav-link { color: var(--brand); font-size: .9rem; font-weight: 650; text-underline-offset: 5px; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 7vw, 94px); padding-block: clamp(48px, 8vw, 104px); }
-    .eyebrow { margin: 0 0 16px; color: var(--brand); font-size: .82rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 21px; font-size: clamp(2.35rem, 5.8vw, 4.6rem); line-height: 1.06; letter-spacing: -.065em; }
-    .lead { max-width: 440px; margin-bottom: 26px; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.65; }
-    .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; font-size: .94rem; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; }
-    .button.primary { background: var(--brand); color: white; }
-    .button.primary:hover { background: #0e392b; }
+    code { padding: 2px 8px; border-radius: 7px; background: var(--line); font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; }
+    .shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 
-    .art {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1.25;
-      overflow: hidden;
-      border-radius: 20px;
-      background: radial-gradient(ellipse at 30% 18%, #34684f, transparent 62%), #10372d;
-    }
-    .art::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background-image: linear-gradient(#e5f5d319 1px, transparent 1px), linear-gradient(90deg, #e5f5d319 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(125deg, #000, transparent 90%);
-    }
-    .stack { position: relative; width: 70%; aspect-ratio: 1.65; }
-    .stack::before, .stack::after, .window { position: absolute; inset: 0; border: 1px solid #dcefc77d; border-radius: 12px; }
-    .stack::before, .stack::after { content: ""; background: #bddca22e; }
-    .stack::before { transform: translate(6%, -19%) rotate(11deg); }
-    .stack::after { transform: translate(-8%, -6%) rotate(-11deg); }
-    .window { z-index: 1; display: flex; flex-direction: column; background: #f5f8ed; box-shadow: 0 20px 55px #051f1a70; transform: translateY(12%) rotate(-3deg); }
-    .window-bar { display: flex; align-items: center; gap: 5px; height: 20%; padding-inline: 6%; border-bottom: 1px solid #d9e4d6; }
-    .window-bar i { width: clamp(4px, .7vw, 8px); aspect-ratio: 1; border-radius: 50%; background: #91ad99; }
-    .window-grid { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7%; margin: 9% 8%; }
-    .tile { display: grid; place-items: center; border-radius: 9px; background: #e3eddb; }
-    .tile:nth-child(2) { background: #e8f3c7; }
-    .tile:nth-child(3) { background: #dcece8; }
-    .folder { position: relative; width: 54%; aspect-ratio: 1.43; border-radius: 15%; background: #34785d; }
-    .folder::before { content: ""; position: absolute; top: -15%; left: 0; width: 46%; height: 25%; border-radius: 18% 28% 0 0; background: inherit; }
-    .tile:nth-child(2) .folder { background: #6b842c; }
-    .tile:nth-child(3) .folder { background: #417b75; }
+    .top { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+    .logo { position: relative; width: 30px; height: 30px; border-radius: 9px; background: var(--orange); }
+    .logo::before { content: ""; position: absolute; left: 7px; top: 12px; width: 16px; height: 11px; border-radius: 2px; background: #fff; }
+    .logo::after { content: ""; position: absolute; left: 7px; top: 9px; width: 7px; height: 4px; border-radius: 2px 2px 0 0; background: #fff; }
+    .top a.link { font-weight: 650; font-size: .95rem; text-underline-offset: 6px; }
 
-    .catalog { padding-block: 37px 54px; border-top: 1px solid var(--line); }
-    h2 { margin-bottom: 21px; font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.045em; }
-    .app-list { display: grid; gap: 18px; }
-    .app { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
-    .app-main { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: clamp(18px, 3vw, 27px); }
-    .app-title { display: flex; align-items: center; gap: 11px; margin: 0 0 10px; font-size: clamp(1.1rem, 2vw, 1.37rem); line-height: 1.25; }
-    .app-title .mark { flex: 0 0 34px; }
-    .meta { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .guide { padding: 13px clamp(18px, 3vw, 27px) 15px; border-top: 1px solid var(--line); background: #f4f6ee; }
-    .guide summary { width: fit-content; cursor: pointer; color: var(--brand); font-size: .92rem; font-weight: 650; }
-    .guide p { margin: 12px 0 2px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
-    .footer { border-top: 1px solid var(--line); color: var(--muted); }
-    .footer .bar { min-height: 62px; font-size: .88rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px;
+      padding: 12px 24px; border-radius: 16px; border: 2px solid var(--ink);
+      background: var(--yellow); color: #15112b; font: inherit; font-weight: 750; font-size: 1rem; text-decoration: none;
+      box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
 
-    @media (max-width: 760px) {
-      .hero, .app-main { grid-template-columns: 1fr; }
-      .art { max-width: 520px; aspect-ratio: 1.6; }
-      .stack { max-width: 65%; }
+    /* Bento */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; padding-bottom: 16px; }
+    .tile { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(22px, 3vw, 36px); }
+
+    .t-main { grid-column: span 7; background: var(--violet); color: var(--on-color); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 420px; }
+    .t-main h1 { margin: 0 0 18px; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: .98; letter-spacing: -.055em; font-weight: 800; }
+    .t-main .lead { max-width: 440px; margin: 0; color: #ffffffd9; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; }
+
+    .t-demo { grid-column: span 5; background: var(--orange); color: #15112b; display: grid; grid-template-rows: auto 1fr; gap: 14px; min-height: 420px; }
+    .t-demo h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.03em; line-height: 1.2; }
+    .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; }
+    .pane { position: relative; border-radius: 18px; background: #ffffff3d; padding: 12px; }
+    .pane small { display: block; margin-bottom: 8px; font-size: .78rem; font-weight: 700; }
+    .pane.after { background: #fff; }
+    .scatter { position: absolute; inset: 40px 12px 12px; }
+    .scatter i { position: absolute; width: 26px; height: 26px; border-radius: 8px; background: #15112b; opacity: .82; }
+    .scatter i:nth-child(1) { left: 6%; top: 4%; transform: rotate(14deg); background: var(--violet); }
+    .scatter i:nth-child(2) { right: 8%; top: 18%; transform: rotate(-9deg); }
+    .scatter i:nth-child(3) { left: 38%; top: 38%; transform: rotate(22deg); background: var(--mint); }
+    .scatter i:nth-child(4) { left: 4%; bottom: 22%; transform: rotate(-17deg); background: var(--yellow); }
+    .scatter i:nth-child(5) { right: 14%; bottom: 8%; transform: rotate(8deg); background: var(--violet); }
+    .scatter i:nth-child(6) { left: 42%; bottom: 2%; transform: rotate(-4deg); }
+    .grouped { display: grid; gap: 8px; }
+    .gbox { border: 2px solid #15112b; border-radius: 12px; padding: 7px; }
+    .gbox b { display: block; margin-bottom: 5px; font-size: .68rem; color: #15112b; }
+    .gbox div { display: flex; gap: 5px; }
+    .gbox i { width: 20px; height: 20px; border-radius: 6px; background: var(--violet); }
+    .gbox:nth-child(2) i { background: var(--mint); }
+    .gbox:nth-child(3) i { background: var(--yellow); }
+    .gbox:nth-child(3) i:last-child, .gbox:nth-child(1) i:last-child { background: #15112b; }
+
+    .t-info { grid-column: span 4; background: var(--card); border: 2px solid var(--ink); }
+    .t-info.mint { background: var(--mint); color: #15112b; border-color: transparent; }
+    .t-info.yellow { background: var(--yellow); color: #15112b; border-color: transparent; }
+    .t-info h3 { margin: 0 0 8px; font-size: 1.25rem; letter-spacing: -.03em; line-height: 1.2; }
+    .t-info p { margin: 0; color: inherit; opacity: .8; font-size: .98rem; }
+
+    /* Tải xuống */
+    .dl { margin-block: 56px 0; scroll-margin-top: 20px; }
+    .dl h2 { margin-bottom: 20px; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.05; }
+    .app { border: 2px solid var(--ink); border-radius: 28px; background: var(--card); overflow: hidden; }
+    .app-main { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: clamp(22px, 3vw, 36px); }
+    .app-head { display: flex; align-items: center; gap: 18px; }
+    .app-head .logo { width: 60px; height: 60px; border-radius: 18px; flex: none; background: var(--violet); }
+    .app-head .logo::before { left: 16px; top: 26px; width: 30px; height: 20px; border-radius: 4px; }
+    .app-head .logo::after { left: 16px; top: 20px; width: 13px; height: 8px; border-radius: 4px 4px 0 0; }
+    .app-title { margin: 0 0 8px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -.035em; }
+    .specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .specs li { padding: 3px 12px; border: 1.5px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .86rem; font-weight: 650; }
+    .guide { border-top: 2px solid var(--ink); }
+    .guide summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px clamp(22px, 3vw, 36px); cursor: pointer; list-style: none; font-weight: 700; }
+    .guide summary::-webkit-details-marker { display: none; }
+    .guide summary::after { content: "+"; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 1.2rem; line-height: 1; transition: transform .2s; }
+    .guide[open] summary::after { transform: rotate(45deg); }
+    .guide p { margin: 0; padding: 0 clamp(22px, 3vw, 36px) 24px; color: var(--muted); line-height: 1.65; }
+
+    .footer { margin-top: 72px; border-top: 2px solid var(--ink); }
+    .footer .shell { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 16px; color: var(--muted); font-size: .92rem; }
+    .footer a { font-weight: 650; text-underline-offset: 5px; }
+
+    @media (max-width: 900px) {
+      .t-main, .t-demo { grid-column: span 12; min-height: 0; }
+      .t-info { grid-column: span 12; }
     }
-    @media (max-width: 420px) {
-      .shell { width: calc(100% - 32px); }
-      .actions { display: grid; }
+    @media (max-width: 680px) {
+      .app-main { grid-template-columns: 1fr; }
+      .app-main .btn, .t-main .btn { width: 100%; }
+      .demo { min-height: 190px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      :root { scroll-behavior: auto; }
-    }
+    @media (max-width: 420px) { .shell { width: calc(100% - 28px); } .top a.link { display: none; } }
+    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
 <body id="top">
-  <header class="header">
-    <div class="shell bar">
-      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><span class="mini-folder"></span></span> Kho ứng dụng</a>
-      <nav aria-label="Điều hướng chính"><a class="nav-link" href="#ung-dung">Tải ứng dụng</a></nav>
-    </div>
-  </header>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span> Kho ứng dụng</a>
 
-  <main class="shell">
-    <section class="hero" aria-labelledby="ten-ung-dung">
-      <div>
-        <p class="eyebrow">Ứng dụng cho Windows</p>
-        <h1 id="ten-ung-dung">Desktop Folder Manager</h1>
-        <p class="lead">Gom shortcut, ứng dụng và thư mục thành từng nhóm ngay trên Desktop để dễ tìm và mở nhanh.</p>
-        <a class="button primary" href="#ung-dung">Xem bản tải xuống <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="stack">
-          <div class="window">
-            <div class="window-bar"><i></i><i></i><i></i></div>
-            <div class="window-grid">
-              <div class="tile"><span class="folder"></span></div>
-              <div class="tile"><span class="folder"></span></div>
-              <div class="tile"><span class="folder"></span></div>
+    </header>
+
+    <main>
+      <section class="bento" aria-labelledby="ten-ung-dung">
+        <div class="tile t-main">
+          <div>
+            <h1 id="ten-ung-dung">Desktop Folder Manager</h1>
+            <p class="lead">Gom shortcut, ứng dụng và thư mục thành từng nhóm ngay trên Desktop để dễ tìm và mở nhanh.</p>
+          </div>
+          <div>
+            <a class="btn" href="#ung-dung">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+              Xem bản tải xuống
+            </a>
+          </div>
+        </div>
+
+        <div class="tile t-demo">
+          <h2>Từ rải rác đến gọn gàng</h2>
+          <div class="demo" aria-hidden="true">
+            <div class="pane"><small>Trước</small><div class="scatter"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="pane after">
+              <small>Sau</small>
+              <div class="grouped">
+                <div class="gbox"><b>Làm việc</b><div><i></i><i></i><i></i></div></div>
+                <div class="gbox"><b>Thiết kế</b><div><i></i><i></i></div></div>
+                <div class="gbox"><b>Giải trí</b><div><i></i><i></i><i></i></div></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="catalog" id="ung-dung" aria-labelledby="tieu-de-danh-sach">
-      <h2 id="tieu-de-danh-sach">Tải ứng dụng</h2>
-      <div class="app-list">
+        <div class="tile t-info">
+          <h3>Gom thành nhóm</h3>
+          <p>Đưa shortcut, ứng dụng và thư mục cùng loại vào một nhóm.</p>
+        </div>
+        <div class="tile t-info mint">
+          <h3>Ngay trên Desktop</h3>
+          <p>Nhóm nằm sẵn trên màn hình, không cần mở thêm cửa sổ.</p>
+        </div>
+        <div class="tile t-info yellow">
+          <h3>Mở nhanh</h3>
+          <p>Tìm đúng mục trong nhóm và mở chỉ với một cú nhấp.</p>
+        </div>
+      </section>
+
+      <section class="dl" id="ung-dung" aria-labelledby="tieu-de-danh-sach">
+        <h2 id="tieu-de-danh-sach">Tải ứng dụng</h2>
         <!-- Thêm app: chép một khối article rồi cập nhật nội dung và đường dẫn tải. -->
         <article class="app">
           <div class="app-main">
-            <div>
-              <h3 class="app-title"><span class="mark" aria-hidden="true"><span class="mini-folder"></span></span> Desktop Folder Manager</h3>
-              <p class="meta">Phiên bản 1.6.7 · Windows 10/11 (64-bit)</p>
+            <div class="app-head">
+              <span class="logo" aria-hidden="true"></span>
+              <div>
+                <h3 class="app-title">Desktop Folder Manager</h3>
+                <ul class="specs">
+                  <li>Phiên bản 1.6.7</li>
+                  <li>Windows 10/11 (64-bit)</li>
+                  <li>Portable</li>
+                </ul>
+              </div>
             </div>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/khang004/desktop-folder-manager/releases/latest/download/DesktopFolderManager-Portable-win-x64.zip">Tải bản Portable (.zip)</a>
-            </div>
+            <a class="btn" href="https://github.com/khang004/desktop-folder-manager/releases/latest/download/DesktopFolderManager-Portable-win-x64.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+              Tải bản Portable (.zip)
+            </a>
           </div>
           <details class="guide">
             <summary>Cách sử dụng bản Portable</summary>
             <p>Giải nén toàn bộ tệp ZIP rồi chạy <code>DesktopFolderManager.exe</code> trong thư mục vừa giải nén.</p>
           </details>
         </article>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <footer class="footer">
-    <div class="shell bar"><span>Kho ứng dụng Windows</span>
+    <div class="shell"><span>Kho ứng dụng Windows</span>
   </footer>
 </body>
 </html>
