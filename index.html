@@ -123,6 +123,31 @@
     .footer { margin-top: 72px; border-top: 3px solid var(--ink); }
     .footer .shell { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 16px; font-size: .92rem; }
 
+    /* Hiệu ứng 3D: khối gạch nghiêng theo con trỏ, nội dung nổi lên phía trước */
+    .tilt { transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+    .tilt.is-tilting { transition: transform .06s linear; }
+    .tilt::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #ffffff44, transparent 55%);
+      transition: opacity .25s;
+    }
+    .tilt.is-tilting::after { opacity: 1; }
+    .tilt h1, .tilt h2, .tilt h3, .tilt .lead, .tilt p, .tilt .demo, .tilt .specs, .tilt .app-logo { transform: translateZ(34px); }
+    .tilt h1 { transform: translateZ(60px); }
+    .tilt .btn { transform: translateZ(46px); }
+    .tilt .btn:hover { transform: translateZ(46px) translateY(-2px); }
+    .tilt .btn:active { transform: translateZ(46px) translateY(4px); }
+
+    /* Gạch nhỏ bồng bềnh ở khung "Trước" */
+    @keyframes bob { 50% { translate: 0 -7px; } }
+    .scatter .mini { animation: bob 3.2s ease-in-out infinite; }
+    .scatter .mini:nth-child(even) { animation-delay: -1.6s; }
+    .scatter .mini:nth-child(3n) { animation-duration: 4.1s; }
+
+    /* 3D khi cuộn: khối gạch dựng đứng lên từ phía dưới */
+    .bento, .dl { perspective: 1200px; perspective-origin: 50% 30%; }
+    .reveal { will-change: rotate, translate, opacity; }
+
     @media (max-width: 900px) {
       .t-main, .t-demo, .t-info { grid-column: span 12; min-height: 0; }
     }
@@ -131,7 +156,7 @@
       .demo { min-height: 200px; }
     }
     @media (max-width: 420px) { .shell { width: calc(100% - 28px); } }
-    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body id="top">
@@ -212,5 +237,69 @@
   <footer class="footer">
     <div class="shell"><span>Kho ứng dụng Windows</span></div>
   </footer>
+
+  <script>
+    (function () {
+      var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!fine || calm) return;
+      document.querySelectorAll('.t-main, .t-demo, .t-info, .app').forEach(function (el) {
+        el.classList.add('tilt');
+        el.addEventListener('pointerenter', function () { el.classList.add('is-tilting'); });
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 10) + 'deg) rotateY(' + ((x - 0.5) * 12) + 'deg)';
+          el.style.setProperty('--mx', (x * 100) + '%');
+          el.style.setProperty('--my', (y * 100) + '%');
+        });
+        el.addEventListener('pointerleave', function () {
+          el.classList.remove('is-tilting');
+          el.style.transform = '';
+        });
+      });
+    })();
+
+    /* 3D khi cuộn */
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var items = Array.prototype.slice.call(document.querySelectorAll('.t-main, .t-demo, .t-info, .dl h2, .app'));
+      items.forEach(function (el) { el.classList.add('reveal'); });
+      var ticking = false;
+
+      function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+      function update() {
+        ticking = false;
+        var vh = window.innerHeight;
+        var vw = window.innerWidth;
+        items.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var p = clamp((vh * 0.96 - r.top - (r.left / vw) * 90) / (vh * 0.5));
+          if (p >= 1) {
+            el.style.rotate = '';
+            el.style.translate = '';
+            el.style.opacity = '';
+          } else {
+            var e = 1 - p;
+            el.style.rotate = '1 0 0 ' + (e * 38) + 'deg';
+            el.style.translate = '0 ' + (e * 70) + 'px';
+            el.style.opacity = 0.25 + p * 0.75;
+          }
+        });
+        /* nền chấm trôi chậm hơn nội dung để tạo chiều sâu */
+        document.body.style.backgroundPosition = '0 ' + (-window.scrollY * 0.25) + 'px, 0 0';
+      }
+
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+  </script>
 </body>
 </html>
