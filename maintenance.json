@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "app": {
-    "enabled": false,
+    "enabled": true,
     "message": "Vui lòng mở lại sau khi bảo trì kết thúc."
   },
   "tabs": {}
