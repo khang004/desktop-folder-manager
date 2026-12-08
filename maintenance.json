@@ -1,8 +1,13 @@
 {
   "schema": 1,
   "app": {
-    "enabled": true,
+    "enabled": false,
     "message": "Vui lòng mở lại sau khi bảo trì kết thúc."
   },
-  "tabs": {}
+  "tabs": {
+    "music": {
+      "enabled": true,
+      "message": "Tab Âm nhạc đang bảo trì. Vui lòng quay lại sau."
+    }
+  }
 }
