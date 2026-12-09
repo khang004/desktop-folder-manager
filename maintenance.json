@@ -6,7 +6,7 @@
   },
   "tabs": {
     "music": {
-      "enabled": false,
+      "enabled": true,
       "message": "Tab Âm nhạc đang bảo trì. Vui lòng quay lại sau."
     }
   }
