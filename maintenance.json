@@ -6,8 +6,8 @@
   },
   "tabs": {
     "music": {
-      "enabled": false,
-      "message": "Tab Âm nhạc đang bảo trì. Vui lòng quay lại sau."
+      "enabled": true,
+      "message": "Tab Âm nhạc đang cải tiến, hiện tại nhìn nó xấu quá mình sẽ vẽ lại hihi"
     }
   }
 }
